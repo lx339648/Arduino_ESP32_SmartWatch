@@ -47,22 +47,67 @@
 
 * 运动状态
 
-## 按键控制
 
-目前使用两个 GPIO 按键进行页面切换：
+## Hardware Connection
+
+### ST7735S TFT Display (SPI)
+
+The ST7735S display communicates with the ESP32-C3 through SPI.
+
+| ST7735S Pin | ESP32-C3 Pin | Function       |
+| ----------- | ------------ | -------------- |
+| SDA         | GPIO0        | SPI MOSI       |
+| SCL         | GPIO1        | SPI SCLK       |
+| RST         | GPIO2        | Reset          |
+| DC          | GPIO3        | Data / Command |
+| CS          | GPIO4        | Chip Select    |
+| VCC         | 3.3V         | Power          |
+| GND         | GND          | Ground         |
+| BLK         | 3.3V         | Backlight      |
+
+
+
+### Buttons
+
+| Button   | ESP32-C3 Pin | Function  |
+| -------- | ------------ | --------- |
+| KEY_UP   | GPIO5        | Page Up   |
+| KEY_DOWN | GPIO6        | Page Down |
+
+
+### MPU6050 (I2C)
+
+The MPU6050 communicates with the ESP32-C3 through I2C.
+
+| MPU6050 Pin | ESP32-C3 Pin | Function  |
+| ----------- | ------------ | --------- |
+| SDA         | GPIO7        | I2C Data  |
+| SCL         | GPIO8        | I2C Clock |
+| VCC         | 3.3V         | Power     |
+| GND         | GND          | Ground    |
+
+
+### Pin Summary
 
 ```text
-KEY_UP   -> GPIO5
-KEY_DOWN -> GPIO6
+ESP32-C3
+│
+├── SPI - ST7735S
+│   ├── GPIO0 -> SDA / MOSI
+│   ├── GPIO1 -> SCL / SCLK
+│   ├── GPIO2 -> RST
+│   ├── GPIO3 -> DC
+│   └── GPIO4 -> CS
+│
+├── Buttons
+│   ├── GPIO5 -> KEY_UP
+│   └── GPIO6 -> KEY_DOWN
+│
+└── I2C - MPU6050
+    ├── GPIO7 -> SDA
+    └── GPIO8 -> SCL
 ```
 
-按键采用：
-
-```cpp
-INPUT_PULLUP
-```
-
-方式读取。
 
 ## 项目结构
 
